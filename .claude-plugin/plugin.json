@@ -1,0 +1,10 @@
+{
+  "name": "wireweave",
+  "version": "0.1.0-beta.0",
+  "description": "Wireweave wireframe DSL — auth, parse, validate, render, analyze, diff, validate-ux, export, list components",
+  "author": { "name": "Wireweave", "url": "https://wireweave.org" },
+  "homepage": "https://wireweave.org",
+  "repository": "https://github.com/wireweave/wireweave",
+  "license": "MIT",
+  "keywords": ["wireweave", "wireframe", "dsl", "ai", "slash-command"]
+}

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      - run: pnpm format:check
+
+      - run: pnpm publint
+
+      - run: pnpm packlint
+
+      - name: Manifest version consistency (package.json / plugin.json / marketplace.json)
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          PLUGIN=$(node -p "require('./.claude-plugin/plugin.json').version")
+          MARKET=$(node -p "require('./.claude-plugin/marketplace.json').plugins[0].version")
+          echo "package.json:     $PKG"
+          echo "plugin.json:      $PLUGIN"
+          echo "marketplace.json: $MARKET"
+          if [ "$PKG" != "$PLUGIN" ] || [ "$PLUGIN" != "$MARKET" ]; then
+            echo "::error::Manifest versions out of sync"
+            exit 1
+          fi
+
+      - name: Plugin name consistency (plugin.json / marketplace.json)
+        run: |
+          PLUGIN_NAME=$(node -p "require('./.claude-plugin/plugin.json').name")
+          MARKET_NAME=$(node -p "require('./.claude-plugin/marketplace.json').name")
+          MARKET_PLUGIN_NAME=$(node -p "require('./.claude-plugin/marketplace.json').plugins[0].name")
+          echo "plugin.json name:               $PLUGIN_NAME"
+          echo "marketplace.json name:          $MARKET_NAME"
+          echo "marketplace.json plugins[0]:    $MARKET_PLUGIN_NAME"
+          if [ "$PLUGIN_NAME" != "wireweave" ] || [ "$MARKET_NAME" != "wireweave" ] || [ "$MARKET_PLUGIN_NAME" != "wireweave" ]; then
+            echo "::error::Plugin name must be 'wireweave' in all manifests"
+            exit 1
+          fi

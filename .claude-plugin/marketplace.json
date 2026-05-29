@@ -1,0 +1,19 @@
+{
+  "name": "wireweave",
+  "owner": {
+    "name": "Wireweave",
+    "url": "https://wireweave.org"
+  },
+  "metadata": {
+    "description": "Wireweave wireframe DSL — Claude Code plugin shell delegating to @wireweave/cli",
+    "homepage": "https://wireweave.org"
+  },
+  "plugins": [
+    {
+      "name": "wireweave",
+      "version": "0.1.0-beta.0",
+      "source": "./",
+      "description": "Wireweave wireframe DSL — auth, parse, validate, render, analyze, diff, validate-ux, export, list components"
+    }
+  ]
+}

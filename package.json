@@ -1,0 +1,70 @@
+{
+  "name": "@wireweave/wireweave",
+  "version": "0.1.0-beta.0",
+  "description": "Claude Code plugin for the Wireweave wireframe DSL — slash command /wireweave delegates to @wireweave/cli",
+  "keywords": [
+    "wireweave",
+    "wireframe",
+    "dsl",
+    "claude-code",
+    "plugin",
+    "slash-command",
+    "ai"
+  ],
+  "homepage": "https://wireweave.org",
+  "bugs": {
+    "url": "https://github.com/wireweave/wireweave/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wireweave/wireweave.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Wireweave",
+    "url": "https://wireweave.org"
+  },
+  "type": "module",
+  "files": [
+    ".claude-plugin",
+    "commands",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "packlint": "packlint",
+    "prepare": "husky",
+    "prepublishOnly": "pnpm sync-grammar",
+    "publint": "publint",
+    "sync-grammar": "node scripts/sync-grammar.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "@eslint/js": "^9.15.0",
+    "@wireweave/agent-prompts": "^0.1.1",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10",
+    "packlint": "^0.2.4",
+    "prettier": "^3.3.3",
+    "publint": "^0.2.12"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
+  "lint-staged": {
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}
