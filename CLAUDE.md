@@ -1,4 +1,4 @@
-# @wireweave/wireweave
+# @wireweave/wireweave-plugin
 
 Claude Code 플러그인 마켓용 thin shell. 슬래시 명령 `/wireweave` 를 노출하고, 모든 실행을 `@wireweave/cli` 에 위임한다.
 

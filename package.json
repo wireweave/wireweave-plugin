@@ -1,5 +1,5 @@
 {
-  "name": "@wireweave/wireweave",
+  "name": "@wireweave/wireweave-plugin",
   "version": "0.1.0-beta.0",
   "description": "Claude Code plugin for the Wireweave wireframe DSL — slash command /wireweave delegates to @wireweave/cli",
   "keywords": [
@@ -13,11 +13,11 @@
   ],
   "homepage": "https://wireweave.org",
   "bugs": {
-    "url": "https://github.com/wireweave/wireweave/issues"
+    "url": "https://github.com/wireweave/wireweave-plugin/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wireweave/wireweave.git"
+    "url": "git+https://github.com/wireweave/wireweave-plugin.git"
   },
   "license": "MIT",
   "author": {

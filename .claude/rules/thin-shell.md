@@ -1,4 +1,4 @@
-# thin-shell — `@wireweave/wireweave` 패키지 룰
+# thin-shell — `@wireweave/wireweave-plugin` 패키지 룰
 
 본 패키지는 Claude Code 플러그인 마켓용 thin shell. 로직 0 줄.
 
@@ -57,7 +57,7 @@
 본 플러그인은 npm 채널이 아니라 **GitHub repo source** 로 Claude Code 마켓에 등록된다. 사용자는 다음으로 install 한다:
 
 ```text
-/plugin marketplace add wireweave/wireweave
+/plugin marketplace add wireweave/wireweave-plugin
 /plugin install wireweave@wireweave
 ```
 
@@ -79,7 +79,7 @@
 7. GitHub release tag 생성 (`vX.Y.Z`). main 브랜치 push.
 8. 사용자 environment 에서 install 검증:
    ```text
-   /plugin marketplace add wireweave/wireweave
+   /plugin marketplace add wireweave/wireweave-plugin
    /plugin install wireweave@wireweave
    /wireweave --help
    ```

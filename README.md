@@ -1,4 +1,4 @@
-# @wireweave/wireweave
+# @wireweave/wireweave-plugin
 
 Claude Code plugin for the [Wireweave](https://wireweave.org) wireframe DSL.
 Exposes a single slash command — `/wireweave` — that delegates every
@@ -17,7 +17,7 @@ This repository is itself a Claude Code plugin marketplace entry
 plugin:
 
 ```text
-/plugin marketplace add wireweave/wireweave
+/plugin marketplace add wireweave/wireweave-plugin
 /plugin install wireweave@wireweave
 ```
 
@@ -90,7 +90,7 @@ cli breaking changes are documented in
 
 ## Versioning
 
-`@wireweave/wireweave` is versioned independently of the cli. Because the
+`@wireweave/wireweave-plugin` is versioned independently of the cli. Because the
 plugin invokes `npx -y @wireweave/cli`, cli minor / patch upgrades reach
 plugin users automatically without re-publishing this plugin. Plugin patch
 bumps are reserved for documentation / subcommand-surface changes; major
