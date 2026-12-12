@@ -61,12 +61,10 @@ This package is a thin shell:
 - No `src/` code.
 - No `@wireweave/sdk` / `@wireweave/core` / `@wireweave/cli` listed as
   dependencies — the cli is fetched at runtime by `npx -y`.
-- The single source of truth for which tools exist is
-  `api-server/src/tool-definitions.ts` in the Wireweave multi-repo; the cli
-  mirrors that catalog through the SDK.
+- Check supported commands against the resolved CLI version and its help output.
+  Compare the result with the slash command table above.
 
-See `.claude/rules/thin-shell.md` for the discipline this package follows
-(mirrors `mcp-server/.claude/rules/proxy-discipline.md`).
+See [.claude/rules/thin-shell.md](.claude/rules/thin-shell.md) for the plugin's scope.
 
 ## Compatibility
 
