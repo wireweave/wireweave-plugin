@@ -86,7 +86,7 @@ npx -y @wireweave/cli@<version> <subcommand>
 ```
 
 cli breaking changes are documented in
-[`@wireweave/cli` CHANGELOG](https://github.com/wireweave/cli/blob/main/CHANGELOG.md).
+[`@wireweave/cli` CHANGELOG](https://github.com/wireweave/wireweave/blob/main/packages/cli/CHANGELOG.md).
 
 ## Versioning
 
@@ -116,12 +116,9 @@ npm view @wireweave/cli version
 
 If the package is not yet published, the slash command will fail. The plugin
 itself has no fallback path — the cli is the single execution entrypoint.
-Until the cli is published, run it from a local checkout:
-
-```bash
-cd /path/to/wireweave/cli && pnpm build && pnpm link --global
-wireweave <subcommand>
-```
+For source-level diagnosis, follow the [public workspace guide](https://github.com/wireweave/wireweave)
+and inspect `packages/cli` at the matching revision. Verify the plugin separately
+with the CLI version it actually resolves.
 
 ### Offline or registry unreachable
 
