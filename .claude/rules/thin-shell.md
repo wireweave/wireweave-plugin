@@ -2,7 +2,7 @@
 
 본 패키지는 Claude Code 플러그인 마켓용 thin shell. 로직 0 줄.
 
-`mcp-server/.claude/rules/proxy-discipline.md` 의 proxy 규율을 플러그인 레이어에 동일하게 적용한다.
+공개 CLI에 위임하는 명령만 안내한다. 실행 결과와 지원 범위는 실제 호출한 CLI 버전으로 확인한다.
 
 ## 책임
 
@@ -17,7 +17,7 @@
 - HTTP 호출 (`api.wireweave.org` 등) — `@wireweave/cli` → `@wireweave/sdk` `dispatch()` 가 전담
 - `.wf` 파싱 / 렌더링 — `@wireweave/core` (SDK 의 local-dispatcher 가 호출)
 - API 키 / 인증 토큰 저장 / 읽기 — `@wireweave/cli` 가 `~/.wireweave/config.json` 관리
-- 도구 분류 (`local` / `server`) — `api-server/src/tool-definitions.ts` + SDK `isLocalDispatchTool`
+- 도구 분류 (`local` / `server`) — 호출한 CLI와 SDK가 판정한다.
 - 도구 호출 결과 가공 / 요약 / pretty-print — cli / SDK / api-server
 
 ## 금지
@@ -41,16 +41,9 @@
 
 ## 새 서브명령 추가 절차
 
-1. `api-server/src/tool-definitions.ts` 에 도구 추가 (또는 기존 항목 확인) — `dispatch: 'local' | 'server'`
-2. (필요 시) DB `feature_costs` 에 `is_active=true, is_public=true, type='tool'` 등록
-3. `pnpm tsx api-server/scripts/generate-mcp-tools.ts` 로 SDK / mcp-server 카탈로그 재생성
-4. (로컬 도구이면) SDK `sdk/src/local-dispatcher.ts` 에 case 추가
-5. `cli/src/commands/<name>.ts` + `<name>.test.ts` 작성. cli `src/index.ts` 에 등록
-6. cli 게이트 통과 (typecheck / eslint / prettier / vitest) 후 cli minor bump 및 **npm publish**
-7. **마지막**으로 본 패키지의 `commands/wireweave.md` 표에 행 추가, `.claude-plugin/plugin.json` description / argument-hint 갱신, README §Slash command 표 갱신
-8. 본 플러그인 patch bump (3개 매니페스트 동시 bump)
-
-이 순서를 거꾸로 진행하면 단일 진실 공급원 위반 — 플러그인이 cli 없는 기능을 노출하거나, cli 와 플러그인 surface 가 drift 한다.
+1. 대상 CLI 버전의 도움말과 [공개 워크스페이스](https://github.com/wireweave/wireweave)의 같은 판본 `packages/cli`를 대조한다. 지원되지 않는 명령은 노출하지 않는다.
+2. 지원하는 명령만 슬래시 명령 본문과 인자 안내, README에 맞춘다. 플러그인 변경을 위해 다른 서비스의 데이터나 카탈로그를 변경하지 않는다.
+3. 직접 호출과 플러그인 경유 호출에서 같은 인자의 결과와 잘못된 입력의 오류를 비교한다. 확인한 CLI와 플러그인 버전을 함께 기록한다.
 
 ## 마켓 등록 / 배포 절차
 
@@ -61,17 +54,17 @@
 /plugin install wireweave@wireweave
 ```
 
-배포 (릴리스) 절차:
+별도로 릴리스가 승인된 경우에만 다음 절차를 적용한다.
 
 1. **사전 게이트 — cli 가 npm 에 publish 되어 있어야 한다.**
    ```bash
    npm view @wireweave/cli version   # 404 면 cli 부터 publish 필요
    ```
-   cli 가 `link:../sdk` 등 로컬 protocol 을 dependencies 에 두고 있으면 publish 불가 — cli 패키지를 먼저 정리한다 (`cli/package.json` 의 `@wireweave/sdk` 를 published version `^x.y.z` 로 교체).
+   설치할 수 없으면 호환성 검증을 보류하고 대상 버전을 기록한다.
 2. cli 가 의존하는 `@wireweave/sdk` 도 npm 에 publish 되어 있어야 한다. sdk 가 의존하는 `@wireweave/core`, `@wireweave/language-data`, `@wireweave/ux-rules` 도 마찬가지.
 3. 본 패키지의 매니페스트 3중 버전 일치 확인 (`package.json`, `plugin.json`, `marketplace.json`).
 4. `pnpm lint` + `pnpm format:check` 통과 확인 (현재 코드 0 줄이므로 typecheck/test 단계 없음).
-5. (선택) `pnpm publint` + `pnpm packlint` — npm publish 도 함께 한다면.
+5. CI와 동일하게 `pnpm publint`와 `pnpm packlint`를 확인한다.
 6. `commands/wireweave.md` 표 ↔ cli 실제 서브명령 일치 확인:
    ```bash
    npx -y @wireweave/cli --help
@@ -87,15 +80,6 @@
 
 이 절차를 건너뛰면 사용자가 install 한 직후 `/wireweave <subcommand>` 가 `npx` 404 로 즉시 실패한다.
 
-## 도구체인 (참조: `wireweave/.claude/rules/tooling.md` §"Knip / Publint / Packlint 적용")
+## 도구체인
 
-| 도구                | 본 패키지 적용     | 비고                                                  |
-| ------------------- | ------------------ | ----------------------------------------------------- |
-| ESLint flat config  | ✓                  | markdown / json 만 검증 (코드 없음)                   |
-| Prettier            | ✓                  | `.prettierrc.json` 표준                               |
-| Knip                | —                  | entry 가 없음 (코드 없음)                             |
-| Publint             | ✓ (npm publish 시) | npm publish 전 검증                                   |
-| Packlint            | ✓ (npm publish 시) | files 화이트리스트 검증                               |
-| lint-staged + Husky | ✓                  | `wireweave/.claude/rules/git-hooks.md` 의 3-hook 체인 |
-
-CI (`ci.yml`) 는 `lint` + `format:check` + (npm publish 시) `publint` + `packlint` + 매니페스트 버전 일치 검사를 실행 (`wireweave/.claude/rules/ci.md` 의 표준 ci.yml 형식 따름, build/test 단계 없음).
+[CI](../../.github/workflows/ci.yml)는 lint, 포맷, 패키지 검사와 매니페스트 버전·이름 일치를 확인한다. 로컬 훅은 `.husky/`와 `package.json`의 `lint-staged`를 따른다. 이 검사만으로 설치 후 CLI 실행이 검증되지는 않는다.
