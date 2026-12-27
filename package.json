@@ -24,6 +24,7 @@
     "name": "Wireweave",
     "url": "https://wireweave.org"
   },
+  "packageManager": "pnpm@12.31.0",
   "type": "module",
   "files": [
     ".claude-plugin",
