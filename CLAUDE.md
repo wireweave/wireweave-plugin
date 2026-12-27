@@ -37,6 +37,9 @@ cli 미러링 (Option A). 새 서브명령은 cli 변경이 선행되어야 한�
 
 ## 빌드 / 배포
 
+개발과 CI에서는 `.node-version`의 Node.js 26.15.1과 `package.json`의 pnpm 12.31.0을 사용한다.
+처음 설치할 때는 `pnpm install --frozen-lockfile`을 실행한다. 공개 패키지의 최소 Node.js 버전은 18이다.
+
 ```bash
 pnpm sync-grammar   # @wireweave/agent-prompts 의 buildGrammarPrompt() → commands/wireweave-grammar.md
 pnpm lint           # ESLint (markdown / json / mjs)

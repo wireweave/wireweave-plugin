@@ -10,22 +10,27 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
         with:
-          version: 9
+          node-version-file: .node-version
 
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
         with:
-          node-version: '20'
-          cache: pnpm
+          cache: true
 
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm lint
 
       - run: pnpm format:check
+
+      - name: Verify the generated grammar command
+        run: |
+          pnpm sync-grammar
+          pnpm exec prettier --write commands/wireweave-grammar.md
+          git diff --exit-code -- commands/wireweave-grammar.md
 
       - run: pnpm publint
 
